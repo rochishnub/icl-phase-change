@@ -1,0 +1,3 @@
+# Large data files are downloaded by the notebooks, not committed.
+*
+!.gitignore
