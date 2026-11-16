@@ -27,7 +27,7 @@ with Claude, so we should disclose that.
 | ResNet18 features from raw Omniglot | `code/data.ipynb` | Identical to the authors' features |
 | From-scratch reproduction of Fig. 3 (PyTorch) | `code/reproduce.ipynb` | Plateau at log 2 until ~0.18M sequences, phase change at 0.2–0.4M, as in the paper |
 | Clamping tutorial | `code/clamping_basics.ipynb` | Toy model, hooks, gradient checks |
-| Reproduction of Fig. 6 (all A/B/C clamps, 5 data settings) | `code/clamping.ipynb` | Clamped curves are exponential (R² 0.97–1.00); more classes slow only B, more labels slow only C |
+| Fig. 6 extended to all 7 clamp conditions, 5 data settings | `code/clamping.ipynb` | Single-subcircuit curves are smooth; every two-subcircuit condition shows a plateau; more classes slow only B, more labels slow only C; A alone is fastest and hardly data-dependent |
 
 Facts we established along the way:
 - The paper's x-axis "# sequences seen" really is sequences: the authors' loop steps by the batch size,
@@ -250,8 +250,9 @@ Default for every experiment unless stated:
 - Repeat the Fig. 3 and Fig. 6 grid over 5 seeds.
 - **Output:** mean ± s.d. of T, τ_B, τ_C and τ_{BC}, so that every later effect is compared against
   seed-to-seed variation.
-- **Add the missing A-only run** (B and C clamped). It needs a combined clamp: perfect match plus
-  perfect copy, with only layer 1 learning. Without it we don't have τ_A for the T-prediction.
+- **Includes the A-only run** (B and C clamped), now implemented in `clamping.ipynb` with an ideal
+  cosine matcher plus perfect copy. It gives τ_A for the T-prediction. Its matcher temperature β is our
+  choice: report the β sensitivity alongside it.
 
 ### E-Theory – The T-prediction test (core result)
 - **Data:** the E0 grid, plus extra data settings (C ∈ {50, 100, 200, 400}, L ∈ {5, 10, 15, 20}).
