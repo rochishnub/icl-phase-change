@@ -12,14 +12,17 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from snapshot_test import CONDITIONS, SNAPSHOTS, CODE_DIR, HERE, LOG2, result_dirs
+from snapshot_test import CONDITIONS, ALL_SNAPSHOTS, CODE_DIR, HERE, LOG2, result_dirs
 
 TITLES = {'A': 'A alone (layer 1)', 'B': 'B alone (layer-2 query/key)', 'C': 'C alone (layer-2 value/output, unembedding)',
           'A_shared': 'A + shared embeddings', 'B_shared': 'B + shared embeddings', 'C_shared': 'C + shared embeddings',
-          'all': 'Everything trainable (restart control)'}
-SNAPSHOT_NAMES = {'init': 'before training', 'plateau_start': 'plateau start', 'plateau_mid': 'plateau middle',
-                  'plateau_end': 'plateau end', 'final': 'end of training'}
-COLORS = dict(zip(SNAPSHOTS, ('#888888', '#1f77b4', '#2ca02c', '#ff7f0e', '#d62728')))
+          'shared': 'Shared embeddings only (A, B, C frozen)',
+          'freeze_A': 'A frozen (B, C train; embeddings frozen)', 'freeze_B': 'B frozen (A, C train; embeddings frozen)',
+          'freeze_C': 'C frozen (A, B train; embeddings frozen)', 'ABC': 'A, B, C train (embeddings frozen)', 'all': 'Everything trainable (restart control)'}
+SNAPSHOT_NAMES = {'init': 'before training', 'plateau_start': 'plateau start', 'plateau_25': 'plateau 25%',
+                  'plateau_mid': 'plateau middle', 'plateau_75': 'plateau 75%', 'plateau_end': 'plateau end',
+                  'final': 'end of training'}
+COLORS = dict(zip(ALL_SNAPSHOTS, ('#888888', '#1f77b4', '#17becf', '#2ca02c', '#bcbd22', '#ff7f0e', '#d62728')))
 
 p = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 p.add_argument('--classes', type=int, default=50)
@@ -35,6 +38,7 @@ seeds = sorted(int(f.stem.split('seed')[1]) for f in logs.glob('base_seed*.json'
 assert seeds, f'no logs in {logs}: run snapshot_test.py first'
 base = {s: load(f'base_seed{s}') for s in seeds}
 done = lambda s, n, c: (logs / f'onward_seed{s}_{n}_{c}.json').exists()
+SNAPSHOTS = [n for n in ALL_SNAPSHOTS if any(done(s, n, c) for s in seeds for c in CONDITIONS)]     # the ones that were run
 conditions = [c for c in CONDITIONS if all(done(s, n, c) for s in seeds for n in SNAPSHOTS)]
 skipped = [c for c in CONDITIONS if c not in conditions and any(done(s, n, c) for s in seeds for n in SNAPSHOTS)]
 runs = {(s, n, c): load(f'onward_seed{s}_{n}_{c}') for s in seeds for n in SNAPSHOTS for c in conditions}
@@ -60,6 +64,11 @@ def spread(values, digits=3):
 
 # ---- checks
 say(f'Setting: {args.classes} classes, {args.labels} labels. Seeds: {seeds}. Conditions: {conditions}.')
+lengths = {}
+for c in conditions:
+    lengths.setdefault(runs[(seeds[0], SNAPSHOTS[0], c)]['sequences'][-1], []).append(c)
+say('Snapshots: ' + ', '.join(SNAPSHOT_NAMES[n] for n in SNAPSHOTS) + '. Run length after a snapshot: '
+    + '; '.join(f'{n:,} sequences' + (f' ({", ".join(cs)})' if len(lengths) > 1 else '') for n, cs in lengths.items()) + '.')
 if skipped:
     say(f'Left out because some of their runs are missing: {skipped}')
 committed = CODE_DIR / 'clamp_logs' / f'normal_C{args.classes}_L{args.labels}_seed0.json'
@@ -68,7 +77,7 @@ if 0 in seeds and committed.exists():
     diff = [abs(mine[s] - l) for s, l in zip(ref['sequences'], ref['loss']) if s in mine]
     say(f'Check: seed 0 normal training vs the committed log {committed.name}: {len(diff)} shared points, largest difference {max(diff):.1e}')
 say(f'Check: frozen weights unchanged in every run: {all(r["frozen_unchanged"] for r in runs.values())}')
-say('Trainable weights per condition: ' + ', '.join(f'{c} {runs[(seeds[0], "init", c)]["n_trainable"]:,}' for c in conditions))
+say('Trainable weights per condition: ' + ', '.join(f'{c} {runs[(seeds[0], SNAPSHOTS[0], c)]["n_trainable"]:,}' for c in conditions))
 
 # ---- snapshots
 say('\n===== Snapshots (taken from normal training) =====')
@@ -94,7 +103,7 @@ for c in conditions:
             f'{spread([time_to(r, .1) for r in rs], 0)} | {spread([r["acc"][-1] for r in rs])}')
 
 say('\n===== For reference: sequences left until the phase change in the original run (thousands, per seed) =====')
-for n in SNAPSHOTS[:-1]:
+for n in [n for n in SNAPSHOTS if n != 'final']:
     say(f'  {SNAPSHOT_NAMES[n]:15s} ' + ' '.join(f'{(base[s]["phase_change"] - base[s]["snapshots"][n]["sequences"]) / 1000:.0f}' for s in seeds))
 
 say('\n===== Layer-1 previous-token attention (strongest head; chance 0.25): at the snapshot -> at end of run, mean over seeds =====')
@@ -126,7 +135,7 @@ for ax in axes.flat[:n_panels]:
 for ax in axes.flat[n_panels:]:
     ax.set_visible(False)
 handles = [plt.Line2D([], [], c=COLORS[n], lw=2.2 if n == 'final' else 1.5, label='snapshot: ' + SNAPSHOT_NAMES[n]) for n in SNAPSHOTS]
-fig.legend(handles=handles, loc='lower center', ncol=5, fontsize=10, frameon=False)
+fig.legend(handles=handles, loc='lower center', ncol=len(SNAPSHOTS), fontsize=10, frameon=False)
 fig.suptitle('Plateau snapshot test, freeze version: continue training from a snapshot with only the named weights allowed to change\n'
              f'({args.classes} classes, {args.labels} labels, {len(seeds)} seeds; dashed line = log 2)', fontsize=12)
 plt.tight_layout(rect=(0, 0.04, 1, 1))

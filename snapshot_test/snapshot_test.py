@@ -5,7 +5,8 @@
 
 Stage 1 trains normally and saves five snapshots of the weights. Stage 2 continues training from each snapshot
 with only some of the weights allowed to change. Runs that already have a log file are skipped, so the command
-can be stopped and restarted.
+can be stopped and restarted. Each stage-2 run also saves its end state, so asking for a longer
+--onward-sequences later continues the finished runs instead of starting them again.
 """
 import os
 os.environ['CUDA_VISIBLE_DEVICES'] = '-1'      # CPU only: the group's committed logs reproduce exactly on CPU
@@ -39,9 +40,14 @@ GROUPS = {
 CONDITIONS = {
     'B': ('B',), 'C': ('C',), 'A': ('A',),
     'B_shared': ('B', 'shared'), 'C_shared': ('C', 'shared'), 'A_shared': ('A', 'shared'),
+    'shared': ('shared',),                       # control: only the shared embeddings train; A, B and C all frozen
+    'freeze_A': ('B', 'C'), 'freeze_B': ('A', 'C'), 'freeze_C': ('A', 'B'),      # one part frozen, embeddings frozen
+    'ABC': ('A', 'B', 'C'),                      # control for freeze-one: only the shared embeddings frozen
     'all': ('A', 'B', 'C', 'shared'),            # control: nothing frozen, only the optimizer is restarted
 }
-SNAPSHOTS = ('init', 'plateau_start', 'plateau_mid', 'plateau_end', 'final')
+# Every snapshot that normal training saves. The plateau ones sit at 0, 25, 50, 75 and 100% of the plateau.
+ALL_SNAPSHOTS = ('init', 'plateau_start', 'plateau_25', 'plateau_mid', 'plateau_75', 'plateau_end', 'final')
+SNAPSHOTS = ('init', 'plateau_start', 'plateau_mid', 'plateau_end', 'final')      # the default set to train onward from
 DEFAULT_CONDITIONS = ('B', 'C', 'B_shared', 'C_shared', 'all')
 LOG_KEYS = ('sequences', 'loss', 'acc', 'prev3', 'induction', 'on_labels')
 
@@ -157,14 +163,15 @@ def run_base(cfg, seed):
     below = lambda level: next(i for i, l in enumerate(log['loss']) if l < level)
     plateau_start = below((1 + cfg['plateau_band']) * LOG2)
     plateau_end = below((1 - cfg['plateau_band']) * LOG2) - 1      # last evaluation still on the plateau
-    index = {'init': 0, 'plateau_start': plateau_start, 'plateau_mid': (plateau_start + plateau_end) // 2,
-             'plateau_end': plateau_end, 'final': len(log['loss']) - 1}
+    quarter = lambda k: plateau_start + (k * (plateau_end - plateau_start)) // 4
+    index = {'init': 0, 'plateau_start': plateau_start, 'plateau_25': quarter(1), 'plateau_mid': quarter(2),
+             'plateau_75': quarter(3), 'plateau_end': plateau_end, 'final': len(log['loss']) - 1}
     probe, log['snapshots'] = task.new_model(), {}
     for name, i in index.items():
         probe.load_state_dict(checkpoints[i])
         log['snapshots'][name] = {'index': i, **{k: log[k][i] for k in LOG_KEYS}, **task.clamp_readings(probe)}
     log['phase_change'] = log['sequences'][below(0.5 * LOG2)]
-    log['config'] = cfg
+    log['config'] = {k: v for k, v in cfg.items() if k not in ('out', 'workers')}     # settings only, no local paths
 
     torch.save({name: checkpoints[i] for name, i in index.items()}, weights / f'snaps_seed{seed}.pt')
     if cfg['save_all_checkpoints']:
@@ -186,10 +193,23 @@ def trainable_masks(model, condition):
     return masks
 
 
+def onward_files(cfg, seed, snapshot, condition):
+    """The log of one stage-2 run and its saved end state (weights, optimizer, position in the data order)."""
+    _, logs, weights = result_dirs(cfg)
+    name = f'seed{seed}_{snapshot}_{condition}'
+    return logs / f'onward_{name}.json', weights / f'end_{name}.pt'
+
+
+def sequences_trained(cfg, length):
+    """Sequences actually seen by a run of the given length: whole batches only."""
+    return -(-length // cfg['batch_size']) * cfg['batch_size']
+
+
 def run_onward(cfg, seed, snapshot, condition):
     start = time.time()
     task = Task(cfg); torch = task.torch
     _, logs, weights = result_dirs(cfg)
+    log_file, end_file = onward_files(cfg, seed, snapshot, condition)
     model = task.new_model()
     model.load_state_dict(torch.load(weights / f'snaps_seed{seed}.pt')[snapshot])
 
@@ -208,7 +228,15 @@ def run_onward(cfg, seed, snapshot, condition):
     log = {k: [] for k in LOG_KEYS}
     log['n_trainable'] = int(sum(m.sum() for m in masks.values()))
     log['clamp_readings_start'] = task.clamp_readings(model)
-    for seen in range(0, cfg['onward_sequences'], cfg['batch_size']):
+    first = 0
+    if log_file.exists() and end_file.exists():                     # a shorter finished run: continue it
+        old, state = json.loads(log_file.read_text()), torch.load(end_file)
+        if state['sequences'] == sequences_trained(cfg, old['config']['onward_sequences']) < cfg['onward_sequences']:
+            model.load_state_dict(state['model']); optimizer.load_state_dict(state['optimizer'])
+            data.set_state(state['data'])
+            first = state['sequences']
+            log.update({k: old[k][:-1] for k in LOG_KEYS})          # drop the old end-of-run measurement
+    for seen in range(first, cfg['onward_sequences'], cfg['batch_size']):
         every = cfg['onward_eval_every_early'] if seen < cfg['onward_early_until'] else cfg['onward_eval_every']
         if seen % every < cfg['batch_size']:
             task.measure(model, log, seen)
@@ -225,8 +253,10 @@ def run_onward(cfg, seed, snapshot, condition):
     # relative change of each trainable parameter; None where it started at exactly zero (biases before training)
     log['moved'] = {k: ((after[k] - before[k]).norm().item() / before[k].norm().item() if before[k].norm() > 0 else None)
                     for k in masks if masks[k].any()}
-    log['config'] = cfg
-    (logs / f'onward_seed{seed}_{snapshot}_{condition}.json').write_text(json.dumps(log))
+    log['config'] = {k: v for k, v in cfg.items() if k not in ('out', 'workers')}     # settings only, no local paths
+    torch.save({'model': model.state_dict(), 'optimizer': optimizer.state_dict(), 'data': data.get_state(),
+                'sequences': sequences_trained(cfg, cfg['onward_sequences'])}, end_file)
+    log_file.write_text(json.dumps(log))
     return log['loss'][-1], time.time() - start
 
 
@@ -261,7 +291,8 @@ def main():
     p.add_argument('--labels', type=int, default=5, help='number of labels')
     p.add_argument('--conditions', nargs='+', default=list(DEFAULT_CONDITIONS), choices=list(CONDITIONS),
                    help='which weights may train after the snapshot')
-    p.add_argument('--snapshots', nargs='+', default=list(SNAPSHOTS), choices=list(SNAPSHOTS))
+    p.add_argument('--snapshots', nargs='+', default=list(SNAPSHOTS), choices=list(ALL_SNAPSHOTS),
+                   help='which snapshots to train onward from')
     p.add_argument('--stage', choices=('all', 'base', 'onward'), default='all')
     p.add_argument('--workers', type=int, default=max(1, min(20, (os.cpu_count() or 2) - 2)), help='runs at once')
     p.add_argument('--out', default=str(HERE / 'results'), help='results folder')
@@ -269,11 +300,13 @@ def main():
                    help='plateau = loss within this fraction above/below log 2')
     p.add_argument('--base-sequences', type=int, default=2_000_000, help='length of normal training')
     p.add_argument('--onward-sequences', type=int, default=1_000_000, help='length of training after a snapshot')
+    p.add_argument('--onward-eval-every', type=int, default=2000,
+                   help='sequences between measurements after the first 100,000 (every 500 before that)')
     p.add_argument('--save-all-checkpoints', action='store_true',
                    help='also keep every 5,000-sequence checkpoint of normal training (about 100 MB per seed)')
     cfg = vars(p.parse_args())
     cfg.update(lr=1e-5, batch_size=32, base_eval_every=5000,               # as in the notebook's train()
-               onward_eval_every_early=500, onward_early_until=100_000, onward_eval_every=2000)
+               onward_eval_every_early=500, onward_early_until=100_000)
 
     root, logs, weights = result_dirs(cfg)
     logs.mkdir(parents=True, exist_ok=True); weights.mkdir(parents=True, exist_ok=True)
@@ -289,8 +322,10 @@ def main():
     if ok and cfg['stage'] in ('all', 'onward'):
         missing = [s for s in cfg['seeds'] if not (weights / f'snaps_seed{s}.pt').exists()]
         assert not missing, f'no snapshots for seeds {missing}: run stage 1 first'
+        def length(log_file):                    # how long the saved run is; 0 if there is none
+            return json.loads(log_file.read_text())['config']['onward_sequences'] if log_file.exists() else 0
         jobs = [(s, snap, c) for s in cfg['seeds'] for snap in cfg['snapshots'] for c in cfg['conditions']
-                if not (logs / f'onward_seed{s}_{snap}_{c}.json').exists()]
+                if length(onward_files(cfg, s, snap, c)[0]) < cfg['onward_sequences']]
         ok = run_jobs(run_onward, jobs, cfg, 'stage 2, training onward from snapshots')
     raise SystemExit(0 if ok else 1)
 
