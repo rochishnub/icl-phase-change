@@ -205,6 +205,11 @@ def sequences_trained(cfg, length):
     return -(-length // cfg['batch_size']) * cfg['batch_size']
 
 
+def logged_length(log):
+    """Stage 2 always records the final sequence count, even in older logs without config."""
+    return log['sequences'][-1]
+
+
 def run_onward(cfg, seed, snapshot, condition):
     start = time.time()
     task = Task(cfg); torch = task.torch
@@ -231,7 +236,7 @@ def run_onward(cfg, seed, snapshot, condition):
     first = 0
     if log_file.exists() and end_file.exists():                     # a shorter finished run: continue it
         old, state = json.loads(log_file.read_text()), torch.load(end_file)
-        if state['sequences'] == sequences_trained(cfg, old['config']['onward_sequences']) < cfg['onward_sequences']:
+        if state['sequences'] == sequences_trained(cfg, logged_length(old)) < cfg['onward_sequences']:
             model.load_state_dict(state['model']); optimizer.load_state_dict(state['optimizer'])
             data.set_state(state['data'])
             first = state['sequences']
@@ -323,7 +328,7 @@ def main():
         missing = [s for s in cfg['seeds'] if not (weights / f'snaps_seed{s}.pt').exists()]
         assert not missing, f'no snapshots for seeds {missing}: run stage 1 first'
         def length(log_file):                    # how long the saved run is; 0 if there is none
-            return json.loads(log_file.read_text())['config']['onward_sequences'] if log_file.exists() else 0
+            return logged_length(json.loads(log_file.read_text())) if log_file.exists() else 0
         jobs = [(s, snap, c) for s in cfg['seeds'] for snap in cfg['snapshots'] for c in cfg['conditions']
                 if length(onward_files(cfg, s, snap, c)[0]) < cfg['onward_sequences']]
         ok = run_jobs(run_onward, jobs, cfg, 'stage 2, training onward from snapshots')
