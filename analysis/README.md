@@ -1,12 +1,12 @@
 # Functional probes and report results
 
-These files use the checkpoints and logs in `snapshot_test/results` for 50 classes, 5 or 15 labels, and training seeds 0, 1 and 2. No training is required. Run the commands from the repository root.
+These files use the checkpoints and logs in `experiment/results` for 50 classes, 5 or 15 labels, and training seeds 0, 1 and 2. No training is required. Run the commands from the repository root.
 
 ## Reproduce the 15-label table and figure
 
 ```bash
-python snapshot_test/probes/summary.py
-python snapshot_test/probes/plot.py
+python analysis/summary.py
+python analysis/plot.py
 ```
 
 The summary uses the Python standard library. It checks the saved threshold crossings, frozen weights flag, starting losses and paired rankings, then prints the four-million-sequence loss table as LaTeX rows. The plot requires NumPy and Matplotlib. It writes `snapshot_results.pdf` in the current directory and replaces a file with that name if present.
@@ -21,13 +21,13 @@ The summary uses the Python standard library. It checks the saved threshold cros
 
 ## Recompute the measurements from saved checkpoints
 
-Use the snapshot test environment with PyTorch, NumPy, h5py, SciPy and Matplotlib. The probe reads the saved checkpoints, base logs, `code/clamping.ipynb` and the Omniglot feature file. Use a fresh output folder for each rerun because the probe refuses to overwrite a CSV. In PowerShell, run
+Use the snapshot test environment with PyTorch, NumPy, h5py, SciPy and Matplotlib. The probe reads the saved checkpoints, base logs, `reproduction/clamping.ipynb` and `data/omniglot_resnet18_features.h5`. Use a fresh output folder for each rerun because the probe refuses to overwrite a CSV. In PowerShell, run
 
 ```powershell
 $run = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
-python snapshot_test/probes/snapshot_functions.py --out "$run/functions.csv"
-python snapshot_test/probes/snapshot_functions.py --eval-seed 55619 --out "$run/functions_check.csv"
-Copy-Item -LiteralPath snapshot_test/probes/order.py -Destination $run.FullName
+python analysis/snapshot_functions.py --out "$run/functions.csv"
+python analysis/snapshot_functions.py --eval-seed 55619 --out "$run/functions_check.csv"
+Copy-Item -LiteralPath analysis/order.py -Destination $run.FullName
 python "$run/order.py"
 ```
 

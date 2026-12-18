@@ -25,7 +25,7 @@ def main():
     p.add_argument('--out', type=Path)
     p.add_argument('--eval-seed', type=int, default=12345)
     args = p.parse_args()
-    root = args.repo.resolve()/'snapshot_test'
+    root = args.repo.resolve()/'experiment'
     sys.path.insert(0,str(root))
     import snapshot_test as st
     torch.set_num_threads(1)

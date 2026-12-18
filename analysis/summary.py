@@ -7,7 +7,7 @@ from statistics import mean, stdev
 fd = Path(__file__).resolve().parent
 snaps=['init','plateau_start','plateau_mid','plateau_75','plateau_end']
 groups=['A','B','C','freeze_A','freeze_B','freeze_C','ABC']
-root = fd.parent / 'results' / 'C50_L15' / 'logs'
+root = fd.parent / 'experiment' / 'results' / 'C50_L15' / 'logs'
 D={(s,g,i):json.load(open(root/f'onward_seed{i}_{s}_{g}.json')) for g in groups for s in snaps for i in range(3)}
 bs={i:json.load(open(root/f'base_seed{i}.json')) for i in range(3)}
 fr=[r for r in csv.DictReader(open(fd/'functions.csv')) if r['labels']=='15']

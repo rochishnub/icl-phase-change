@@ -16,7 +16,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CODE_DIR = HERE.parent / 'code'                # the group's notebooks and the features file
+CODE_DIR = HERE.parent / 'reproduction'        # the group's notebooks (features file in ../data)
 LOG2 = math.log(2)
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -59,7 +59,7 @@ def result_dirs(cfg):
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# The group's model and data code, taken from code/clamping.ipynb so there is only one copy of it.
+# The group's model and data code, taken from reproduction/clamping.ipynb so there is only one copy of it.
 # ----------------------------------------------------------------------------------------------------------------
 _notebook = None
 
