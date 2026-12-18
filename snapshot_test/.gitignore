@@ -1,0 +1,5 @@
+__pycache__/
+# every-5,000-sequence checkpoints (--save-all-checkpoints): about 100 MB per seed
+all_ckpts_seed*.pt
+# end state of every stage-2 run (weights, optimizer): about 0.7 MB each
+end_seed*.pt

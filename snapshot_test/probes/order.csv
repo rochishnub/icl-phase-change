@@ -1,0 +1,217 @@
+batch,eval_seed,labels,seed,B_probe,progress,C_crossing,B_crossing,A_crossing,order
+functions.csv,12345,5,0,B_forced_all,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,1,B_forced_all,0.1,plateau_start,plateau_mid,plateau_end,C then B then A
+functions.csv,12345,5,2,B_forced_all,0.1,plateau_start,plateau_mid,final,C then B then A
+functions.csv,12345,15,0,B_forced_all,0.1,plateau_start,plateau_start,plateau_mid,tie in expected order
+functions.csv,12345,15,1,B_forced_all,0.1,plateau_start,plateau_start,plateau_mid,tie in expected order
+functions.csv,12345,15,2,B_forced_all,0.1,plateau_start,plateau_start,plateau_end,tie in expected order
+functions.csv,12345,5,0,B_forced_all,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,1,B_forced_all,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_all,0.2,plateau_start,plateau_mid,final,C then B then A
+functions.csv,12345,15,0,B_forced_all,0.2,plateau_start,plateau_mid,plateau_end,C then B then A
+functions.csv,12345,15,1,B_forced_all,0.2,plateau_start,plateau_start,plateau_end,tie in expected order
+functions.csv,12345,15,2,B_forced_all,0.2,plateau_start,plateau_25,final,C then B then A
+functions.csv,12345,5,0,B_forced_all,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,1,B_forced_all,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_all,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_all,0.25,plateau_start,plateau_mid,final,C then B then A
+functions.csv,12345,15,1,B_forced_all,0.25,plateau_start,plateau_25,plateau_end,C then B then A
+functions.csv,12345,15,2,B_forced_all,0.25,plateau_start,plateau_mid,final,C then B then A
+functions.csv,12345,5,0,B_forced_all,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,1,B_forced_all,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_all,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_all,0.3,plateau_start,plateau_75,final,C then B then A
+functions.csv,12345,15,1,B_forced_all,0.3,plateau_start,plateau_mid,plateau_end,C then B then A
+functions.csv,12345,15,2,B_forced_all,0.3,plateau_start,plateau_75,final,C then B then A
+functions.csv,12345,5,0,B_forced_all,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_all,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,2,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_forced_all,0.75,plateau_end,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_forced_all,0.75,plateau_mid,final,final,tie in expected order
+functions.csv,12345,15,0,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,1,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,2,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,0,B_forced_one,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,1,B_forced_one,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.1,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_one,0.1,plateau_start,plateau_75,plateau_mid,reversal
+functions.csv,12345,15,1,B_forced_one,0.1,plateau_start,plateau_mid,plateau_mid,tie in expected order
+functions.csv,12345,15,2,B_forced_one,0.1,plateau_start,plateau_75,plateau_end,C then B then A
+functions.csv,12345,5,0,B_forced_one,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,1,B_forced_one,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_one,0.2,plateau_start,plateau_75,plateau_end,C then B then A
+functions.csv,12345,15,1,B_forced_one,0.2,plateau_start,plateau_75,plateau_end,C then B then A
+functions.csv,12345,15,2,B_forced_one,0.2,plateau_start,plateau_75,final,C then B then A
+functions.csv,12345,5,0,B_forced_one,0.25,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_one,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_forced_one,0.25,plateau_start,plateau_75,plateau_end,C then B then A
+functions.csv,12345,15,2,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_forced_one,0.3,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_one,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_forced_one,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,15,2,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,0,B_forced_one,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_forced_one,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,2,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,0,B_forced_one,0.75,plateau_end,final,final,tie in expected order
+functions.csv,12345,5,1,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_forced_one,0.75,plateau_mid,final,final,tie in expected order
+functions.csv,12345,15,0,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,1,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,2,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,0,B_native,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,1,B_native,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_native,0.1,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_native,0.1,plateau_start,plateau_start,plateau_mid,tie in expected order
+functions.csv,12345,15,1,B_native,0.1,plateau_start,plateau_75,plateau_mid,reversal
+functions.csv,12345,15,2,B_native,0.1,plateau_start,plateau_75,plateau_end,C then B then A
+functions.csv,12345,5,0,B_native,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,1,B_native,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_native,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_native,0.2,plateau_start,plateau_mid,plateau_end,C then B then A
+functions.csv,12345,15,1,B_native,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,15,2,B_native,0.2,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_native,0.25,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_native,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_native,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,0,B_native,0.25,plateau_start,plateau_75,final,C then B then A
+functions.csv,12345,15,1,B_native,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,15,2,B_native,0.25,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_native,0.3,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_native,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,5,2,B_native,0.3,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,0,B_native,0.3,plateau_start,plateau_75,final,C then B then A
+functions.csv,12345,15,1,B_native,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions.csv,12345,15,2,B_native,0.3,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,5,0,B_native,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,1,B_native,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_native,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,0,B_native,0.5,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_native,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,2,B_native,0.5,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,0,B_native,0.75,plateau_end,final,final,tie in expected order
+functions.csv,12345,5,1,B_native,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,5,2,B_native,0.75,plateau_mid,final,final,tie in expected order
+functions.csv,12345,15,0,B_native,0.75,plateau_start,plateau_end,final,C then B then A
+functions.csv,12345,15,1,B_native,0.75,plateau_start,final,final,tie in expected order
+functions.csv,12345,15,2,B_native,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,0,B_forced_all,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,1,B_forced_all,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.1,plateau_start,plateau_mid,plateau_end,C then B then A
+functions_check.csv,55619,15,0,B_forced_all,0.1,plateau_start,plateau_start,plateau_end,tie in expected order
+functions_check.csv,55619,15,1,B_forced_all,0.1,plateau_start,plateau_start,plateau_mid,tie in expected order
+functions_check.csv,55619,15,2,B_forced_all,0.1,plateau_start,plateau_start,plateau_end,tie in expected order
+functions_check.csv,55619,5,0,B_forced_all,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,1,B_forced_all,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.2,plateau_start,plateau_mid,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_all,0.2,plateau_start,plateau_25,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_all,0.2,plateau_start,plateau_25,plateau_75,C then B then A
+functions_check.csv,55619,15,2,B_forced_all,0.2,plateau_start,plateau_mid,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_all,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,1,B_forced_all,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_all,0.25,plateau_start,plateau_mid,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_all,0.25,plateau_start,plateau_25,plateau_end,C then B then A
+functions_check.csv,55619,15,2,B_forced_all,0.25,plateau_start,plateau_mid,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_all,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,1,B_forced_all,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_all,0.3,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_all,0.3,plateau_start,plateau_mid,plateau_end,C then B then A
+functions_check.csv,55619,15,2,B_forced_all,0.3,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_all,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_forced_all,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_all,0.5,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,15,2,B_forced_all,0.5,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_all,0.75,plateau_end,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_forced_all,0.75,plateau_mid,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_forced_all,0.75,plateau_25,final,final,tie in expected order
+functions_check.csv,55619,15,1,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,2,B_forced_all,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,0,B_forced_one,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,1,B_forced_one,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.1,plateau_start,plateau_mid,plateau_end,C then B then A
+functions_check.csv,55619,15,0,B_forced_one,0.1,plateau_start,plateau_75,plateau_end,C then B then A
+functions_check.csv,55619,15,1,B_forced_one,0.1,plateau_start,plateau_start,plateau_mid,tie in expected order
+functions_check.csv,55619,15,2,B_forced_one,0.1,plateau_start,plateau_mid,plateau_end,C then B then A
+functions_check.csv,55619,5,0,B_forced_one,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,1,B_forced_one,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_one,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_one,0.2,plateau_start,plateau_75,plateau_75,tie in expected order
+functions_check.csv,55619,15,2,B_forced_one,0.2,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,1,B_forced_one,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_one,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_one,0.25,plateau_start,plateau_75,plateau_end,C then B then A
+functions_check.csv,55619,15,2,B_forced_one,0.25,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_one,0.3,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_forced_one,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,1,B_forced_one,0.3,plateau_start,plateau_75,plateau_end,C then B then A
+functions_check.csv,55619,15,2,B_forced_one,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_forced_one,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,1,B_forced_one,0.5,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,2,B_forced_one,0.5,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_forced_one,0.75,plateau_end,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_forced_one,0.75,plateau_mid,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_forced_one,0.75,plateau_25,final,final,tie in expected order
+functions_check.csv,55619,15,1,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,2,B_forced_one,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,0,B_native,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.1,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,15,0,B_native,0.1,plateau_start,plateau_start,plateau_end,tie in expected order
+functions_check.csv,55619,15,1,B_native,0.1,plateau_start,plateau_mid,plateau_mid,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.1,plateau_start,plateau_75,plateau_end,C then B then A
+functions_check.csv,55619,5,0,B_native,0.2,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.2,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_native,0.2,plateau_start,plateau_start,final,tie in expected order
+functions_check.csv,55619,15,1,B_native,0.2,plateau_start,plateau_75,plateau_75,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.2,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_native,0.25,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_native,0.25,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,15,1,B_native,0.25,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.25,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_native,0.3,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,0,B_native,0.3,plateau_start,plateau_75,final,C then B then A
+functions_check.csv,55619,15,1,B_native,0.3,plateau_start,plateau_end,plateau_end,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.3,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,5,0,B_native,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_native,0.5,plateau_start,plateau_end,final,C then B then A
+functions_check.csv,55619,15,1,B_native,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.5,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,0,B_native,0.75,plateau_end,final,final,tie in expected order
+functions_check.csv,55619,5,1,B_native,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,5,2,B_native,0.75,plateau_mid,final,final,tie in expected order
+functions_check.csv,55619,15,0,B_native,0.75,plateau_25,final,final,tie in expected order
+functions_check.csv,55619,15,1,B_native,0.75,plateau_start,final,final,tie in expected order
+functions_check.csv,55619,15,2,B_native,0.75,plateau_start,final,final,tie in expected order
